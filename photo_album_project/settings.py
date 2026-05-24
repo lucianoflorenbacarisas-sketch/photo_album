@@ -9,7 +9,7 @@ SECRET_KEY = config('SECRET_KEY', default='dev-secret-key')
 DEBUG = config('DEBUG', default=False, cast=bool)
 
 ALLOWED_HOSTS = [
-    'photo-album9.onrender.com',
+    'photo-album-1-pgt9.onrender.com',
     'localhost',
     '127.0.0.1',
 ]
@@ -83,7 +83,7 @@ SECURE_SSL_REDIRECT = True
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 CSRF_TRUSTED_ORIGINS = [
-    'https://photo-album9.onrender.com',
+    'https://photo-album-1-pgt9.onrender.com',
 ]
 
 LOGIN_URL = '/login/'           # where to redirect unauthenticated users
