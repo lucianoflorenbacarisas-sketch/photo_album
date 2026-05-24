@@ -4,48 +4,42 @@
 
 {% block content %}
 <div class="animate-in">
-    <nav aria-label="breadcrumb" class="mb-4">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{% url 'album_list' %}" class="text-decoration-none">Albums</a></li>
-            <li class="breadcrumb-item active fw-bold">{{ object.title }}</li>
-        </ol>
+    <nav aria-label="breadcrumb" class="breadcrumb-custom">
+        <a href="{% url 'album_list' %}"><i class="fas fa-arrow-left"></i>Back to Albums</a>
     </nav>
 
-    <div class="card mb-4 overflow-hidden">
-        <div class="card-body p-4 p-md-5">
-            <div class="row align-items-center">
-                <div class="col-md-8">
-                    <h1 class="fw-bold mb-2">{{ object.title }}</h1>
-                    <p class="text-muted mb-0">{{ object.description|default:"No description" }}</p>
-                    <div class="mt-3">
-                        <span class="badge bg-primary me-2">
-                            <i class="fas fa-images me-1"></i>{{ object.photos.count }} Photos
-                        </span>
-                        <span class="badge bg-secondary">
-                            <i class="fas fa-calendar me-1"></i>{{ object.created_at|date:"F d, Y" }}
-                        </span>
-                    </div>
-                </div>
-                <div class="col-md-4 text-md-end mt-3 mt-md-0">
-                    <a href="{% url 'photo_upload' album_pk=object.pk %}" class="btn btn-primary me-2">
-                        <i class="fas fa-cloud-upload-alt me-2"></i>Upload Photo
-                    </a>
-                    <a href="{% url 'album_update' object.pk %}" class="btn btn-outline-primary">
-                        <i class="fas fa-edit me-1"></i>Edit
-                    </a>
-                </div>
+    <div class="row align-items-end mb-5">
+        <div class="col-lg-8">
+            <div class="album-meta mb-3">
+                <span><i class="fas fa-images me-1"></i>{{ object.photos.count }} Photos</span>
+                <span style="color: var(--border-hover);">&middot;</span>
+                <span>{{ object.created_at|date:"F d, Y" }}</span>
             </div>
+            <h1 style="font-size: 3.2rem; margin-bottom: 0.75rem; line-height: 1.1;">{{ object.title }}</h1>
+            <p style="color: var(--text-secondary); font-size: 1.1rem; max-width: 600px; line-height: 1.6;">
+                {{ object.description|default:"No description" }}
+            </p>
+        </div>
+        <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+            <a href="{% url 'photo_upload' album_pk=object.pk %}" class="btn btn-gold me-2">
+                <i class="fas fa-cloud-upload-alt"></i>Upload Photo
+            </a>
+            <a href="{% url 'album_update' object.pk %}" class="btn btn-ghost">
+                <i class="fas fa-edit me-1"></i>Edit
+            </a>
         </div>
     </div>
 
     {% if object.photos.all %}
-        <div class="photo-grid">
+        <div class="masonry-grid">
             {% for photo in object.photos.all %}
-            <div class="photo-item animate-in">
-                <img src="{{ photo.image.url }}" alt="{{ photo.caption|default:'' }}">
+            <div class="masonry-item animate-in delay-{{ forloop.counter|add:0 }}">
+                <img src="{{ photo.image.url }}" alt="{{ photo.caption|default:'' }}" loading="lazy">
                 {% if photo.caption %}
-                <div class="photo-caption">
-                    <i class="fas fa-quote-left me-1 opacity-50"></i>{{ photo.caption }}
+                <div class="photo-overlay">
+                    <span class="photo-overlay-text">
+                        <i class="fas fa-quote-left me-2 opacity-50"></i>{{ photo.caption }}
+                    </span>
                 </div>
                 {% endif %}
             </div>
@@ -53,10 +47,12 @@
         </div>
     {% else %}
         <div class="empty-state animate-in">
-            <i class="fas fa-images"></i>
-            <h3 class="fw-bold mb-3">No Photos Yet</h3>
-            <p class="mb-4">This album is waiting for your first photo</p>
-            <a href="{% url 'photo_upload' album_pk=object.pk %}" class="btn btn-primary btn-lg">
+            <div class="empty-state-icon">
+                <i class="fas fa-images"></i>
+            </div>
+            <h3 style="font-size: 1.5rem; margin-bottom: 0.75rem;">No Photos Yet</h3>
+            <p class="mb-4" style="color: var(--text-secondary); max-width: 400px; margin: 0 auto 1.5rem;">This album is waiting for your first photo</p>
+            <a href="{% url 'photo_upload' album_pk=object.pk %}" class="btn btn-gold btn-lg">
                 <i class="fas fa-cloud-upload-alt me-2"></i>Upload First Photo
             </a>
         </div>

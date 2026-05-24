@@ -1,347 +1,448 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Photo Album{% endblock %}</title>
+    <title>{% block title %}PhotoAlbum{% endblock %}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #6366f1;
-            --primary-dark: #4f46e5;
-            --secondary: #ec4899;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --text: #1e293b;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-tertiary: #1a1a25;
+            --bg-card: #151520;
+            --bg-hover: #1e1e2e;
+            --text-primary: #f0f0f5;
+            --text-secondary: #8a8a9a;
+            --text-muted: #5a5a6a;
+            --accent: #e8c547;
+            --accent-hover: #f0d060;
+            --accent-dim: rgba(232, 197, 71, 0.1);
+            --danger: #e85d5d;
+            --danger-dim: rgba(232, 93, 93, 0.1);
+            --success: #5dd4a0;
+            --success-dim: rgba(93, 212, 160, 0.1);
+            --border: rgba(255,255,255,0.06);
+            --border-hover: rgba(255,255,255,0.12);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+            --shadow-md: 0 8px 32px rgba(0,0,0,0.4);
+            --shadow-lg: 0 16px 48px rgba(0,0,0,0.5);
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
         }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            font-family: 'DM Sans', -apple-system, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
             min-height: 100vh;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            color: var(--text);
         }
 
-        .navbar {
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(10px);
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(24px);
             border-bottom: 1px solid var(--border);
-            box-shadow: var(--shadow);
+            padding: 1.25rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
 
         .navbar-brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.6rem;
             font-weight: 700;
-            font-size: 1.5rem;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: var(--text-primary) !important;
+            letter-spacing: -0.04em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
+
+        .navbar-brand i { color: var(--accent); font-size: 1.3rem; }
 
         .nav-link {
             font-weight: 500;
-            color: var(--text-muted) !important;
-            transition: color 0.3s ease;
-        }
-
-        .nav-link:hover, .nav-link.active {
-            color: var(--primary) !important;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            border: none;
-            border-radius: 12px;
-            padding: 10px 24px;
-            font-weight: 600;
-            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
-            transition: all 0.3s ease;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
-        }
-
-        .btn-danger {
-            background: linear-gradient(135deg, #ef4444, #dc2626);
-            border: none;
-            border-radius: 12px;
-            padding: 10px 24px;
-            font-weight: 600;
-            box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4);
-        }
-
-        .btn-outline-primary {
-            border: 2px solid var(--primary);
-            color: var(--primary);
-            border-radius: 12px;
-            padding: 10px 24px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        .btn-outline-primary:hover {
-            background: var(--primary);
-            color: white;
-            transform: translateY(-2px);
-        }
-
-        .card {
-            background: var(--card-bg);
-            border: none;
-            border-radius: 20px;
-            box-shadow: var(--shadow);
-            transition: all 0.3s ease;
-            overflow: hidden;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .card-img-top {
-            height: 200px;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .card:hover .card-img-top {
-            transform: scale(1.05);
-        }
-
-        .form-control, .form-select {
-            border: 2px solid var(--border);
-            border-radius: 12px;
-            padding: 12px 16px;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .form-control:focus, .form-select:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
-        }
-
-        .hero {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            border-radius: 24px;
-            padding: 60px 40px;
-            color: white;
-            margin-bottom: 40px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -20%;
-            width: 600px;
-            height: 600px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-        }
-
-        .hero h1 {
-            font-weight: 800;
-            font-size: 2.5rem;
-            margin-bottom: 16px;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            opacity: 0.9;
-        }
-
-        .album-card {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .album-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
-            padding: 30px 20px 20px;
-            color: white;
-        }
-
-        .photo-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 20px;
-        }
-
-        .photo-item {
-            position: relative;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            transition: all 0.3s ease;
-        }
-
-        .photo-item:hover {
-            transform: scale(1.02);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .photo-item img {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-        }
-
-        .photo-caption {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
-            padding: 20px 15px 15px;
-            color: white;
+            color: var(--text-secondary) !important;
+            padding: 0.5rem 1rem !important;
+            border-radius: var(--radius-sm);
+            transition: all 0.2s ease;
             font-size: 0.9rem;
         }
 
-        .empty-state {
-            text-align: center;
-            padding: 80px 20px;
-            color: var(--text-muted);
-        }
+        .nav-link:hover { color: var(--text-primary) !important; background: var(--bg-tertiary); }
 
-        .empty-state i {
-            font-size: 4rem;
-            margin-bottom: 20px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;           /* ← ADD STANDARD PROPERTY */
-            color: transparent;                /* ← FALLBACK FOR NON-WEBKIT */
-        }
-        
-
-        .badge {
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-weight: 500;
-            font-size: 0.85rem;
-        }
-
-        .dropdown-menu {
+        /* Buttons */
+        .btn-gold {
+            background: var(--accent);
+            color: #0a0a0f;
             border: none;
-            border-radius: 16px;
-            box-shadow: var(--shadow-lg);
-            padding: 8px;
+            padding: 0.8rem 2rem;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            letter-spacing: 0.01em;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
-        .dropdown-item {
-            border-radius: 12px;
-            padding: 10px 16px;
+        .btn-gold:hover { background: var(--accent-hover); color: #0a0a0f; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232, 197, 71, 0.25); }
+
+        .btn-outline-gold {
+            background: transparent;
+            color: var(--accent);
+            border: 1.5px solid var(--accent);
+            padding: 0.8rem 2rem;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-outline-gold:hover { background: var(--accent); color: #0a0a0f; }
+
+        .btn-ghost {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            padding: 0.8rem 1.75rem;
+            font-weight: 500;
+            border-radius: var(--radius-md);
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-ghost:hover { background: var(--bg-hover); color: var(--text-primary); border-color: var(--border-hover); }
+
+        .btn-danger-soft {
+            background: var(--danger-dim);
+            color: var(--danger);
+            border: 1px solid rgba(232, 93, 93, 0.2);
+            padding: 0.8rem 1.75rem;
+            font-weight: 500;
+            border-radius: var(--radius-md);
             transition: all 0.2s ease;
         }
 
-        .dropdown-item:hover {
-            background: var(--bg);
-            color: var(--primary);
+        .btn-danger-soft:hover { background: var(--danger); color: white; }
+
+        /* Cards */
+        .card-dark {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        footer {
-            margin-top: 60px;
-            padding: 30px;
-            text-align: center;
-            color: var(--text-muted);
-            border-top: 1px solid var(--border);
+        .card-dark:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--border-hover);
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
+        /* Forms */
+        .form-control-dark {
+            background: var(--bg-tertiary);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.25rem;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+        }
+
+        .form-control-dark::placeholder { color: var(--text-muted); }
+
+        .form-control-dark:focus {
+            background: var(--bg-hover);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(232, 197, 71, 0.08);
+            outline: none;
+            color: var(--text-primary);
+        }
+
+        .form-label-dark {
+            font-weight: 500;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .animate-in {
-            animation: fadeIn 0.6s ease forwards;
+        .animate-in { animation: fadeUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+
+        /* Photo Masonry */
+        .masonry-grid {
+            column-count: 3;
+            column-gap: 1.25rem;
         }
 
-        .photo-grid .photo-item:nth-child(1) { animation-delay: 0s; }
-        .photo-grid .photo-item:nth-child(2) { animation-delay: 0.1s; }
-        .photo-grid .photo-item:nth-child(3) { animation-delay: 0.2s; }
-        .photo-grid .photo-item:nth-child(4) { animation-delay: 0.3s; }
-        .photo-grid .photo-item:nth-child(5) { animation-delay: 0.4s; }
-        .photo-grid .photo-item:nth-child(6) { animation-delay: 0.5s; }
-        .photo-grid .photo-item:nth-child(7) { animation-delay: 0.6s; }
-        .photo-grid .photo-item:nth-child(8) { animation-delay: 0.7s; }
-        .photo-grid .photo-item:nth-child(9) { animation-delay: 0.8s; }
+        @media (max-width: 991px) { .masonry-grid { column-count: 2; } }
+        @media (max-width: 575px) { .masonry-grid { column-count: 1; } }
 
-        .row .col-md-6:nth-child(1) .animate-in { animation-delay: 0s; }
-        .row .col-md-6:nth-child(2) .animate-in { animation-delay: 0.1s; }
-        .row .col-md-6:nth-child(3) .animate-in { animation-delay: 0.2s; }
-        .row .col-md-6:nth-child(4) .animate-in { animation-delay: 0.3s; }
-        .row .col-md-6:nth-child(5) .animate-in { animation-delay: 0.4s; }
-        .row .col-md-6:nth-child(6) .animate-in { animation-delay: 0.5s; }
-
-
-                /* Upload Zone */
-        .upload-zone {
-            border: 2px dashed var(--border);
-            transition: all 0.3s ease;
-        }
-
-        .upload-zone:hover {
-            border-color: var(--primary);
-            background: #f0f4ff !important;
-        }
-
-        .upload-zone.dragover {
-            border-color: #10b981;
-            background: #ecfdf5 !important;
-        }
-
-        /* Form enhancements */
-        .form-control-lg {
-            font-size: 1.1rem;
-            padding: 14px 18px;
-        }
-
-        /* Success button gradient */
-        .btn-success {
-            background: linear-gradient(135deg, #10b981, #059669);
-            border: none;
-            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
-        }
-
-        .btn-success:hover {
-            background: linear-gradient(135deg, #059669, #047857);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6);
-        }
-
-        /* Card header enhancements */
-        .card > div:first-child {
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.25rem;
             position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            cursor: pointer;
+            background: var(--bg-card);
+        }
+
+        .masonry-item img {
+            width: 100%;
+            display: block;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .masonry-item:hover img { transform: scale(1.04); }
+
+        .masonry-item .photo-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+        }
+
+        .masonry-item:hover .photo-overlay { opacity: 1; }
+
+        .photo-overlay-text {
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        /* Album Cards */
+        .album-cover {
+            position: relative;
+            height: 260px;
             overflow: hidden;
         }
 
-        /* Smooth transitions */
-        .upload-zone, .btn, .form-control {
+        .album-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .card-dark:hover .album-cover img { transform: scale(1.06); }
+
+        .album-cover-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a25, #252535);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .album-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb-custom {
+            background: none;
+            padding: 0;
+            margin-bottom: 2.5rem;
+        }
+
+        .breadcrumb-custom a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .breadcrumb-custom a:hover { color: var(--accent); }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+
+        .empty-state-icon {
+            width: 110px;
+            height: 110px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .empty-state-icon i { font-size: 2.8rem; color: var(--text-muted); }
+
+        /* Alerts */
+        .alert-soft {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.25rem;
+            background: var(--bg-card);
+        }
+
+        .alert-soft-danger { border-color: rgba(232, 93, 93, 0.2); color: var(--danger); }
+        .alert-soft-warning { border-color: rgba(232, 197, 71, 0.2); color: var(--accent); }
+
+        /* Dropdown */
+        .dropdown-menu-dark {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            padding: 0.5rem;
+            min-width: 190px;
+        }
+
+        .dropdown-item-dark {
+            padding: 0.625rem 1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            transition: all 0.15s;
+        }
+
+        .dropdown-item-dark:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .dropdown-item-dark.text-danger:hover { background: var(--danger-dim); }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: 3.5rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.75rem;
+            line-height: 1.1;
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 550px;
+            line-height: 1.6;
+        }
+
+        .page-label {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 1rem;
+        }
+
+        /* Upload zone */
+        .upload-zone {
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-lg);
+            padding: 3.5rem 2rem;
+            text-align: center;
             transition: all 0.3s ease;
+            background: var(--bg-card);
+            cursor: pointer;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--accent);
+            background: var(--accent-dim);
+        }
+
+        /* Utilities */
+        .text-accent { color: var(--accent) !important; }
+        .bg-accent-dim { background: var(--accent-dim) !important; }
+        .rounded-xl { border-radius: var(--radius-xl) !important; }
+
+        /* Divider */
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 1.5rem 0;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2.5rem 0;
+            margin-top: 5rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Navbar toggler */
+        .navbar-toggler {
+            border-color: var(--border);
+            padding: 0.5rem;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28240, 240, 245, 0.7%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
         }
     </style>
     {% block extra_css %}{% endblock %}
+<base target="_blank">
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-custom">
         <div class="container">
             <a class="navbar-brand" href="{% url 'album_list' %}">
-                <i class="fas fa-camera-retro me-2"></i>PhotoAlbum
+                <i class="fas fa-aperture"></i>PhotoAlbum
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -349,59 +450,34 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto align-items-center">
                     {% if user.is_authenticated %}
-                        <li class="nav-item">
-                            <span class="nav-link"><i class="fas fa-user me-1"></i> {{ user.username }}</span>
-                        </li>
-                        <li class="nav-item ms-2">
+                        <li class="nav-item"><a class="nav-link" href="{% url 'album_list' %}">Albums</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'album_create' %}">New Album</a></li>
+                        <li class="nav-item ms-lg-3">
                             <form method="post" action="{% url 'logout' %}" class="d-inline">
                                 {% csrf_token %}
-                                <button type="submit" class="btn btn-outline-danger btn-sm">
-                                    <i class="fas fa-sign-out-alt me-1"></i>Logout
-                                </button>
+                                <button type="submit" class="btn btn-ghost btn-sm">Sign Out</button>
                             </form>
                         </li>
                     {% else %}
-                        <li class="nav-item">
-                            <a class="nav-link" href="{% url 'login' %}">Login</a>
-                        </li>
-                        <li class="nav-item ms-2">
-                            <a class="btn btn-primary btn-sm" href="{% url 'signup' %}">Sign Up</a>
-                        </li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Sign In</a></li>
+                        <li class="nav-item ms-lg-2"><a class="btn btn-gold btn-sm" href="{% url 'signup' %}">Get Started</a></li>
                     {% endif %}
                 </ul>
             </div>
         </div>
     </nav>
 
-    <main class="container py-4">
-        {% if messages %}
-            {% for message in messages %}
-                <div class="alert alert-{{ message.tags }} alert-dismissible fade show rounded-4 border-0 shadow-sm" role="alert">
-                    {{ message }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                </div>
-            {% endfor %}
-        {% endif %}
-        
+    <main class="container py-5">
         {% block content %}{% endblock %}
     </main>
 
     <footer>
-        <p class="mb-0"><i class="fas fa-heart text-danger me-1"></i> Built with Django & Cloudinary</p>
+        <div class="container">
+            <p> PhotoAlbum. Crafted with precision.</p>
+        </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-{% if messages %}
-    {% for message in messages %}
-        <div class="alert alert-{% if message.tags == 'success' %}success{% elif message.tags == 'error' %}danger{% elif message.tags == 'warning' %}warning{% else %}info{% endif %} alert-dismissible fade show rounded-4 border-0 shadow-sm" role="alert">
-            <div class="d-flex align-items-center">
-                <i class="fas fa-{% if message.tags == 'success' %}check-circle{% elif message.tags == 'error' %}exclamation-triangle{% elif message.tags == 'warning' %}exclamation-circle{% else %}info-circle{% endif %} me-2"></i>
-                {{ message }}
-            </div>
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    {% endfor %}
-{% endif %}
     {% block extra_js %}{% endblock %}
 </body>
 </html>

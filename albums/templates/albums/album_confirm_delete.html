@@ -3,26 +3,30 @@
 {% block title %}Delete Album - PhotoAlbum{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center align-items-center" style="min-height: 50vh;">
+<div class="row justify-content-center align-items-center" style="min-height: 60vh;">
     <div class="col-md-6 col-lg-5 animate-in">
-        <div class="card p-4 p-md-5 text-center">
-            <div class="mb-4">
-                <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" 
-                     style="width: 80px; height: 80px; background: linear-gradient(135deg, #ef4444, #dc2626);">
-                    <i class="fas fa-exclamation-triangle text-white fa-2x"></i>
+        <div class="card-dark p-4 p-md-5 text-center">
+            <div class="mb-5">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-4" 
+                     style="width: 88px; height: 88px; background: var(--danger-dim); border: 1px solid rgba(232,93,93,0.2);">
+                    <i class="fas fa-exclamation-triangle" style="color: var(--danger); font-size: 1.8rem;"></i>
                 </div>
-                <h3 class="fw-bold text-danger">Delete Album?</h3>
-                <p class="text-muted">Are you sure you want to delete <strong>"{{ object.title }}"</strong>?</p>
-                <p class="small text-danger"><i class="fas fa-exclamation-circle me-1"></i>This will also delete all {{ object.photos.count }} photos in this album. This action cannot be undone.</p>
+                <h3 style="font-size: 1.6rem; margin-bottom: 0.75rem;">Delete Album?</h3>
+                <p style="color: var(--text-secondary); font-size: 1rem; margin-bottom: 1rem;">
+                    Are you sure you want to delete <strong style="color: var(--text-primary);">"{{ object.title }}"</strong>?
+                </p>
+                <p style="font-size: 0.85rem; color: var(--danger); background: var(--danger-dim); padding: 0.75rem 1rem; border-radius: var(--radius-sm); display: inline-block;">
+                    <i class="fas fa-exclamation-circle me-2"></i>This will also delete all {{ object.photos.count }} photos. This action cannot be undone.
+                </p>
             </div>
-            
+
             <form method="post">
                 {% csrf_token %}
-                <div class="d-flex gap-2 justify-content-center">
-                    <button type="submit" class="btn btn-danger">
+                <div class="d-flex gap-3 justify-content-center">
+                    <button type="submit" class="btn btn-danger-soft">
                         <i class="fas fa-trash-alt me-2"></i>Yes, Delete
                     </button>
-                    <a href="{% url 'album_detail' object.pk %}" class="btn btn-outline-secondary">
+                    <a href="{% url 'album_detail' object.pk %}" class="btn btn-ghost">
                         Cancel
                     </a>
                 </div>

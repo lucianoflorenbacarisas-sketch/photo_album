@@ -4,55 +4,48 @@
 
 {% block content %}
 <div class="row justify-content-center animate-in">
-    <div class="col-md-8 col-lg-6">
-        <div class="card p-0 overflow-hidden">
-            <!-- Header Banner -->
-            <div class="p-4 p-md-5 text-white position-relative overflow-hidden" 
-                 style="background: linear-gradient(135deg, #6366f1, #ec4899);">
-                <div class="position-relative" style="z-index: 1;">
-                    <div class="d-flex align-items-center mb-3">
-                        <div class="rounded-circle d-flex align-items-center justify-content-center me-3"
-                             style="width: 60px; height: 60px; background: rgba(255,255,255,0.2);">
-                            <i class="fas fa-{% if object %}edit{% else %}plus{% endif %} fa-lg"></i>
-                        </div>
-                        <div>
-                            <h3 class="fw-bold mb-0">{% if object %}Edit Album{% else %}Create New Album{% endif %}</h3>
-                            <p class="mb-0 opacity-75">{% if object %}Update your collection{% else %}Start a new photo story{% endif %}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <div class="col-md-8 col-lg-5">
+        <div class="mb-4">
+            <a href="{% url 'album_list' %}" class="text-decoration-none" style="color: var(--text-muted); font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-arrow-left"></i>Back to Albums
+            </a>
+        </div>
 
+        <div class="card-dark">
             <div class="p-4 p-md-5">
+                <div class="text-center mb-5">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-4" 
+                         style="width: 72px; height: 72px; background: var(--accent-dim); border: 1px solid rgba(232,197,71,0.15);">
+                        <i class="fas fa-{% if object %}edit{% else %}plus{% endif %} text-accent fa-lg"></i>
+                    </div>
+                    <h2 style="font-size: 1.6rem; margin-bottom: 0.5rem;">{% if object %}Edit Album{% else %}Create New Album{% endif %}</h2>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                        {% if object %}Update your collection details{% else %}Start a new photo story{% endif %}
+                    </p>
+                </div>
+
                 <form method="post" action="">
                     {% csrf_token %}
-                    
-                    <!-- Album Title -->
+
                     <div class="mb-4">
-                        <label class="form-label fw-bold">
-                            <i class="fas fa-heading me-2 text-primary"></i>Album Title
-                        </label>
-                        <input type="text" name="title" class="form-control form-control-lg" 
+                        <label class="form-label-dark">Album Title</label>
+                        <input type="text" name="title" class="form-control form-control-dark" 
                                value="{{ object.title|default:'' }}" 
                                placeholder="e.g., Summer Vacation 2024" required>
                     </div>
 
-                    <!-- Description -->
-                    <div class="mb-4">
-                        <label class="form-label fw-bold">
-                            <i class="fas fa-align-left me-2 text-success"></i>Description
-                        </label>
-                        <textarea name="description" class="form-control" rows="4" 
+                    <div class="mb-5">
+                        <label class="form-label-dark">Description</label>
+                        <textarea name="description" class="form-control form-control-dark" rows="4" 
                                   placeholder="Tell the story behind this album...">{{ object.description|default:'' }}</textarea>
                     </div>
 
-                    <!-- Action Buttons -->
                     <div class="d-flex gap-3">
-                        <button type="submit" class="btn btn-primary btn-lg flex-fill">
+                        <button type="submit" class="btn btn-gold flex-fill">
                             <i class="fas fa-{% if object %}save{% else %}plus-circle{% endif %} me-2"></i>
                             {% if object %}Save Changes{% else %}Create Album{% endif %}
                         </button>
-                        <a href="{% url 'album_list' %}" class="btn btn-outline-secondary btn-lg">
+                        <a href="{% url 'album_list' %}" class="btn btn-ghost">
                             Cancel
                         </a>
                     </div>
