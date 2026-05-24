@@ -9,7 +9,7 @@ SECRET_KEY = config('SECRET_KEY', default='dev-secret-key')
 DEBUG = config('DEBUG', default=False, cast=bool)
 
 ALLOWED_HOSTS = [
-    'photo-album-09jw.onrender.com',
+    'photo-album9.onrender.com',
     'localhost',
     '127.0.0.1',
 ]
@@ -59,7 +59,8 @@ WSGI_APPLICATION = 'photo_album_project.wsgi.application'
 
 DATABASES = {
     'default': dj_database_url.config(
-        default='sqlite:///' + str(BASE_DIR / 'db.sqlite3')
+        default=os.environ.get('DATABASE_URL'),
+        conn_max_age=600
     )
 }
 
@@ -82,7 +83,7 @@ SECURE_SSL_REDIRECT = True
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 CSRF_TRUSTED_ORIGINS = [
-    'https://photo-album-09jw.onrender.com',
+    'https://photo-album9.onrender.com',
 ]
 
 LOGIN_URL = '/login/'           # where to redirect unauthenticated users
